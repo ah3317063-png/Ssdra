@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HAPPY BIRTHDAY SIDRA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  text-transform:uppercase;
+}
+
+body{
+  overflow:hidden;
+  background:#000;
+  color:#fff;
+}
+
+.slide{
+  width:100vw;
+  height:100vh;
+  position:absolute;
+  top:0;
+  left:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition:1s;
+}
+
+.slide.active{ left:0; }
+.slide.prev{ left:-100%; }
+
+/* BACKGROUNDS */
+.bg1{ background:radial-gradient(circle,#ff9a9e,#fad0c4); }
+.bg2{ background:linear-gradient(135deg,#667eea,#764ba2); }
+.bg3{ background:linear-gradient(135deg,#ff758c,#ff7eb3); }
+.bg4{ background:linear-gradient(135deg,#43cea2,#185a9d); }
+.bg5{ background:linear-gradient(135deg,#f7971e,#ffd200); }
+.bg6{ background:radial-gradient(circle,#fc466b,#3f5efb); }
+
+/* TEXT */
+h1{ font-size:3rem; margin:10px; }
+h2{ font-size:2rem; margin:10px; }
+p{ font-size:1.2rem; max-width:80%; text-align:center; }
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#fff;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  0%{ top:-10px; opacity:1;}
+  100%{ top:110vh; opacity:0;}
+}
+
+/* EMOJI */
+.emoji{
+  position:absolute;
+  font-size:24px;
+  animation:emojiFall 5s linear forwards;
+}
+@keyframes emojiFall{
+  from{ top:-30px; }
+  to{ top:110vh; }
+}
+
+/* 6 BOX PAGE */
+.boxes{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  width:80%;
+}
+.box{
+  background:rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:15px;
+  font-size:1.2rem;
+  text-align:center;
+}
+
+/* MUSIC BUTTON */
+.music{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  font-size:14px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_0c2c5edcbb.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide bg1 active">
+  <h1>HAPPY BIRTHDAY</h1>
+  <h2>SIDRA 🥰</h2>
+  <p>SIDRA MEESNI 🥰</p>
+</div>
+
+<!-- SLIDE 2 (6 BOXES) -->
+<div class="slide bg2">
+  <div class="boxes">
+    <div class="box">HAPPY BIRTHDAY</div>
+    <div class="box">SIDRA MADAM</div>
+    <div class="box">YOUR PARTNER</div>
+    <div class="box">ADMIN HAMZA</div>
+    <div class="box">HOW WAS MY</div>
+    <div class="box">BIRTHDAY WISH</div>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide bg3">
+  <h1>PARTNER MODE 😎</h1>
+  <p>THIS PAGE IS JUST TO MAKE YOU SMILE SIDRA 🥰</p>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide bg4">
+  <h1>LET’S CELEBRATE 🎉</h1>
+  <p>YOUR DAY DESERVES COLORS, SMILES AND LOTS OF HAPPINESS</p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide bg5">
+  <h1>BEST WISHES</h1>
+  <p>
+    HAPPY BIRTHDAY SIDRA 🥰  
+    MAY ALLAH KEEP YOU HAPPY, SAFE AND SMILING ALWAYS.  
+    STAY THE SAME AMAZING FRIEND YOU ARE.  
+    KEEP SHINING AND ENJOY YOUR SPECIAL DAY 🎉
+  </p>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide bg6">
+  <h1>WISH FROM HAMZA</h1>
+  <p>
+    THIS WAS A SMALL SURPRISE JUST FOR YOU.  
+    HOPE IT MADE YOU SMILE 😊  
+    REMEMBER THIS DAY AND THIS WISH 💫
+  </p>
+</div>
+
+<div class="music">🎵 MUSIC ON</div>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let index=0;
+
+// SLIDE CHANGE EVERY 10s (TOTAL ≈ 1 MIN)
+setInterval(()=>{
+  slides[index].classList.remove('active');
+  slides[index].classList.add('prev');
+  index=(index+1)%slides.length;
+  slides[index].classList.add('active');
+},10000);
+
+// CONFETTI FIRST PAGE
+setInterval(()=>{
+  let c=document.createElement('div');
+  c.className='confetti';
+  c.style.left=Math.random()*100+'vw';
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+},200);
+
+// EMOJI ALL PAGES
+setInterval(()=>{
+  let e=document.createElement('div');
+  e.className='emoji';
+  e.innerHTML='🥰';
+  e.style.left=Math.random()*100+'vw';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),5000);
+},600);
+</script>
+
+</body>
+  </html>
